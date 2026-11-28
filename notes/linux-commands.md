@@ -26,6 +26,7 @@
 - mktemp -d              - make a random temp folder in /tmp
 - file name              - file type (by first bytes, not name)
 - rm -rf folder          - delete forever (ls first!)
+- mkdir name - make a new directory
 
 ## Search & text
 - grep word file         - find lines with a word
@@ -84,6 +85,9 @@
 - git show COMMIT                        - what changed (+ added, - removed)
 - a password removed in a new commit STAYS in history -> rotate it
 - cat /etc/passwd                        - users; last field = login shell
+- git branch --all - show all branches (local + remote)
+- git checkout branch - switch to another branch
+- secrets hide in 3 places: current files, history (log/show), other branches
 
 ## Escape a restricted shell
 - in more at --More-- press v  -> opens vi
