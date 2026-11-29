@@ -27,6 +27,7 @@
 - file name              - file type (by first bytes, not name)
 - rm -rf folder          - delete forever (ls first!)
 - mkdir name - make a new directory
+- shasum -a 256 <file>         # SHA256 of a file (macOS)
 
 ## Search & text
 - grep word file         - find lines with a word
@@ -71,6 +72,7 @@
 - curl -I url            - response headers only
 - curl -v url            - full request and response
 - openssl s_client -connect host:port -quiet - TLS client
+- whois <ip>                   # who owns an IP (hosting provider); real owner = narrowest netblock
 
 ## SSH & keys
 - ssh user@host -p port                 - log in
