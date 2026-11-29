@@ -12,3 +12,8 @@
 - LOLBin = legit signed Windows binary abused for stealthy execution (e.g. RegSvcs.exe)
 - Process hollowing: inject malware into a trusted process so EDR sees a legit binary
 
+
+## Threat intelligence
+- IOC = Indicator of Compromise (hash, domain, IP, crypto wallet) — for blocking and threat hunting
+- Read vendor reports (e.g. Kaspersky Securelist) to extract IOCs and TTPs
+- VirusTotal: search a hash to get the file's size, names and detections
