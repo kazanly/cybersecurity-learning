@@ -110,3 +110,11 @@
 - persistence: 7045 service, 4698 scheduled task, Run registry key
 - 4720 user created, 4732 added to Administrators
 - suspicious path: C:\Users\Public (normal programs live in System32)
+## Git (continued)
+- clone from your LOCAL machine, not a locked server (on the server the host resolves to 127.0.0.1 -> localhost block)
+- git tag                 # list tags (4th place secrets hide: files, commits, branches, tags)
+- git show <tag>          # read a tag's content
+- git add -f <file>       # force-add a file blocked by .gitignore
+- git push origin master  # push to the remote master branch
+- mktemp -d               # make a temp DIRECTORY (mktemp alone = file)
+- cd $(mktemp -d)         # make a temp dir and enter it in one step

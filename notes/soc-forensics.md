@@ -17,3 +17,10 @@
 - IOC = Indicator of Compromise (hash, domain, IP, crypto wallet) — for blocking and threat hunting
 - Read vendor reports (e.g. Kaspersky Securelist) to extract IOCs and TTPs
 - VirusTotal: search a hash to get the file's size, names and detections
+## Browser extension analysis
+- manifest.json = extension passport; permissions reveal intent (cookies = session/auth theft)
+- base64 via atob (decode) / btoa (encode) hides strings and URLs in JS
+- covert exfiltration via an <img> element's src (browser auto-requests the URL with stolen data)
+- theft via event listeners: submit (form credentials), keydown (keylogger)
+- CryptoJS.AES.encrypt = AES encryption of stolen data before sending
+- sandbox evasion: navigator.plugins.length === 0 disables it in automated environments
