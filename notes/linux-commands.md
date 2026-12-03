@@ -118,3 +118,6 @@
 - git push origin master  # push to the remote master branch
 - mktemp -d               # make a temp DIRECTORY (mktemp alone = file)
 - cd $(mktemp -d)         # make a temp dir and enter it in one step
+## Shells & output
+- $0                      # run the current shell by name; escapes a restricted/UPPERCASE shell (no letters to mangle)
+- command 2>/dev/null     # mute progress bars / stderr, keep clean stdout

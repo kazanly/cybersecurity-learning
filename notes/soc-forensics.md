@@ -24,3 +24,18 @@
 - theft via event listeners: submit (form credentials), keydown (keylogger)
 - CryptoJS.AES.encrypt = AES encryption of stolen data before sending
 - sandbox evasion: navigator.plugins.length === 0 disables it in automated environments
+## Memory forensics (Volatility 3)
+- pip3 install volatility3 ; export PATH="$PATH:$HOME/Library/Python/3.9/bin"
+- vol -f dump.mem windows.info      # OS + kernel base address
+- vol -f dump.mem windows.pstree    # process tree (parent/child) — spot the rogue child
+- vol -f dump.mem windows.pslist    # processes with PID/PPID
+- vol -f dump.mem windows.netscan   # network connections from memory (find C2 owner by PID)
+
+## Wireshark (more)
+- Statistics > Conversations > IPv4, sort by Packets   # find the top talker (scan/flood source)
+- recon tool often shows in the HTTP User-Agent (e.g. Nmap Scripting Engine)
+
+## Malware triage (more)
+- strings file.exe | grep -i upx    # detect UPX packer (UPX0/UPX1/UPX! markers)
+- IOC triage: most contacted domains are legit noise (Microsoft, cert CAs, CDNs); the C2 is the flagged one on a sketchy host
+- persistence via Startup folder: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\ auto-runs at login
