@@ -39,3 +39,12 @@
 - strings file.exe | grep -i upx    # detect UPX packer (UPX0/UPX1/UPX! markers)
 - IOC triage: most contacted domains are legit noise (Microsoft, cert CAs, CDNs); the C2 is the flagged one on a sketchy host
 - persistence via Startup folder: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\ auto-runs at login
+
+## SIEM — Splunk / SPL
+- SIEM = central searchable store of logs from everywhere (servers, firewalls, endpoints) for search, correlation, alerting
+- index=<name>                 # which data store to search (e.g. index=_internal)
+- |                            # pipe: feed results into the next command (like Linux pipes)
+- ... | stats count by <field> # aggregate: count events per field value -> table
+- ... | top <field>            # most common values + percentage
+- ... | timechart count        # events over time -> spot spikes / anomalies
+- Fields panel: Splunk auto-parses logs into fields (host, source, sourcetype)
