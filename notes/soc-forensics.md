@@ -48,3 +48,16 @@
 - ... | top <field>            # most common values + percentage
 - ... | timechart count        # events over time -> spot spikes / anomalies
 - Fields panel: Splunk auto-parses logs into fields (host, source, sourcetype)
+## Splunk hunting — more SPL
+- `... | top <field>`                 # ranking (IPs, paths, users)
+- `... | stats count by <f1>, <f2>`   # two fields at once (clientip, status)
+- Filter numeric field: `status>=400` # only errors
+- Pivot: "what" (errors) -> "who" (IP that makes them)
+- Loud != attacker; suspicious PATH beats volume
+- `/somefile`: status 200 = leak, 404 = only probing
+- Extract a field from raw text with rex:
+  rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)" | top src_ip
+- Brute force (SSH): many "Failed password", many "invalid user <name>"
+- Success login line: "Accepted password"
+- RFC1918 private (internal): 10.0.0.0/8, 172.16-31.x, 192.168.x
+- Close brute-force case: cross-reference who-failed vs who-logged-in. No overlap = no compromise.
