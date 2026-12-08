@@ -84,3 +84,16 @@
 - threatfox.abuse.ch = free IOC database (abuse.ch)
 - search syntax: ioc:<indicator> (e.g. ioc:1.2.3.4), also malware:<family>, md5:/sha256:
 - gives a clean malware-family label tied to an IOC (cleaner than VT aliases)
+## Network forensics — Wireshark (more)
+- File > Export Objects > HTTP = list every file sent over HTTP at once (host, name, type, size)
+- Attacker IP = server that SERVES the file (not the client requesting)
+- Legit noise: msftconnecttest.com (Win connectivity), ocsp.digicert.com (cert check)
+- Disguised file: name .php but Content-Type octet-stream = a downloaded file, not a page
+- User-Agent = fingerprint of the program making the request; fake old-IE UA (MSIE/Trident) = script/system tool, not a browser
+- .js on Windows -> wscript.exe (Windows Script Host, LOLBin); .hta -> mshta.exe
+
+## Hashing on macOS
+- SHA: shasum -a 256 <file>   (also -a 1, -a 512)
+- MD5: md5 <file>   (separate command; shasum can't do MD5)
+- hash = unique file fingerprint; look up in VirusTotal / ThreatFox
+- lengths: MD5=32, SHA1=40, SHA256=64; use the answer-format mask to disambiguate
