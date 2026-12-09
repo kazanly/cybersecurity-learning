@@ -97,3 +97,26 @@
 - MD5: md5 <file>   (separate command; shasum can't do MD5)
 - hash = unique file fingerprint; look up in VirusTotal / ThreatFox
 - lengths: MD5=32, SHA1=40, SHA256=64; use the answer-format mask to disambiguate
+## Threat Intelligence — hash pivoting (VirusTotal / MalwareBazaar / ThreatFox / Malpedia)
+
+Goal: from one hash, build an IOC picture for the IR team.
+
+1. Get the hash
+   - SHA256 is the default (64 hex chars). shasum -a 256 <file> ; md5 <file>.
+   - Sanity check: a real malware sample must be flagged by MANY vendors. 0/60 + tiny text file = you hashed the wrong thing (e.g. a FileHash.txt that only CONTAINS the hash).
+
+2. VirusTotal (virustotal.com) — search by hash, do NOT upload the sample
+   - DETECTION: per-vendor verdicts (Microsoft category, etc.).
+   - DETAILS: names, size, dates, Imports (DLLs). Privilege-escalation DLL = the token/privilege one (ADVAPI32 handles AdjustTokenPrivileges).
+   - BEHAVIOR / RELATIONS: resolved domains (connectivity-check domain), contacted IPs + ports, MITRE ATT&CK map.
+   - Find C2 in a big IP list: filter by the Detections column (non-zero = suspicious); benign = cloud/CDN ASNs (MS 8075, Google 15169, Akamai 20940/16625, FB 32934) and 192.168.x.
+
+3. MalwareBazaar (bazaar.abuse.ch) — website search
+   - Syntax type:value, e.g. sha256:<hash>. "Wrong search term" = fix the syntax.
+   - Sample page lists YARA rules + authors.
+
+4. ThreatFox (threatfox.abuse.ch) — ioc:<ip/domain> -> malware family for an IOC.
+
+5. Malpedia — family page -> "aka" aliases.
+
+MITRE: T1005 = Data from Local System (Collection). ID = T + digits, no dash.
