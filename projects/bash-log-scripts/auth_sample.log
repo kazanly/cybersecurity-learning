@@ -1,0 +1,8 @@
+Dec 17 23:01:05 kali sshd[1012]: Failed password for jsmith from 185.220.101.4 port 51000 ssh2
+Dec 17 23:01:40 kali sshd[1014]: Failed password for mpetrov from 185.220.101.4 port 51002 ssh2
+Dec 17 23:02:12 kali sshd[1016]: Failed password for arahimov from 185.220.101.4 port 51004 ssh2
+Dec 17 23:02:55 kali sshd[1018]: Failed password for svp from 185.220.101.4 port 51006 ssh2
+Dec 17 23:03:20 kali sshd[1020]: Failed password for jsmith from 185.220.101.4 port 51008 ssh2
+Dec 17 23:03:50 kali sshd[1022]: Failed password for root from 10.0.0.9 port 40000 ssh2
+Dec 17 23:04:00 kali sshd[1030]: Accepted password for svp from 185.220.101.4 port 51020 ssh2
+Dec 17 08:15:00 kali sshd[900]: Accepted password for jsmith from 10.0.0.5 port 22000 ssh2
